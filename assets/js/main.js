@@ -6,13 +6,6 @@ const WHATSAPP_MESSAGES = {
   waitlist: '¡Hola! Me interesa estudiar un módulo individual del YTT. ¿Podrían agregarme a la lista de espera?',
 };
 
-const FAQ_ANSWERS = [
-  'No, el único requisito es que tengas un deseo genuino de aprender. Este entrenamiento es tanto para quienes quieren aprender como para quienes quieren enseñar.',
-  'El formato de fines de semana está diseñado para que puedas hacerlo mientras mantienes otras responsabilidades. Es un compromiso profundo, pero posible de organizar.',
-  'Sí, ofrecemos planes de pago mensuales. Solo necesitas hacer la reserva inicial y coordinamos contigo el resto del cronograma.',
-  'Está avalada por Yoga Alliance, lo cual significa que podrás registrarte como RYT-200 y enseñar en cualquier lugar del mundo con un respaldo reconocido internacionalmente.',
-];
-
 const PLAY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-primary ml-1" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>';
 const PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-primary" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg>';
 
@@ -25,15 +18,10 @@ document.querySelectorAll('[data-whatsapp]').forEach((btn) => {
 });
 
 // --- FAQ accordion (one open at a time) ---
+// Each answer is in the HTML as a hidden <div> right after its question button.
 const faqButtons = [...document.querySelectorAll('[data-faq]')];
-faqButtons.forEach((btn, i) => {
-  const panel = document.createElement('div');
-  panel.className = 'px-6 pb-6';
-  panel.hidden = true;
-  panel.innerHTML = '<p class="text-muted-foreground"></p>';
-  panel.firstChild.textContent = FAQ_ANSWERS[i] || '';
-  btn.after(panel);
-
+faqButtons.forEach((btn) => {
+  const panel = btn.nextElementSibling;
   btn.addEventListener('click', () => {
     const opening = panel.hidden;
     faqButtons.forEach((other) => {
