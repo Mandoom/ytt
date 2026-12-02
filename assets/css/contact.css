@@ -22,7 +22,7 @@
 }
 
 .contact-info { display: grid; gap: 1.5rem; }
-.contact-note { background: color-mix(in oklch, var(--accent) 8%, var(--card)); }
+.contact-note { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 
 /* --- form --- */
 .contact-form { display: grid; gap: 1.25rem; }
@@ -64,7 +64,7 @@
 .field textarea:focus {
   outline: none;
   border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
 }
 .field [aria-invalid="true"] { border-color: var(--destructive); }
 .error { min-height: 0; font-size: 0.85rem; color: var(--destructive); }
@@ -126,14 +126,14 @@
   font-size: 0.95rem;
 }
 .form-status.success {
-  background: color-mix(in oklch, oklch(65% .15 150) 15%, var(--card));
+  background: color-mix(in srgb, oklch(65% .15 150) 15%, var(--card));
   color: var(--foreground);
-  border: 1px solid color-mix(in oklch, oklch(65% .15 150) 40%, transparent);
+  border: 1px solid color-mix(in srgb, oklch(65% .15 150) 40%, transparent);
 }
 .form-status.fail {
-  background: color-mix(in oklch, var(--destructive) 10%, var(--card));
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
   color: var(--foreground);
-  border: 1px solid color-mix(in oklch, var(--destructive) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--destructive) 40%, transparent);
 }
 
 /* --- contact info list --- */
