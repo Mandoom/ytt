@@ -1,0 +1,145 @@
+/* Contáctanos page — uses the site's theme variables from main.css so it follows light/dark mode. */
+
+.contact-layout {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+@media (min-width: 1024px) {
+  .contact-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+@media (min-width: 768px) {
+  .contact-card { padding: 2.5rem; }
+}
+
+.contact-info { display: grid; gap: 1.5rem; }
+.contact-note { background: color-mix(in oklch, var(--accent) 8%, var(--card)); }
+
+/* --- form --- */
+.contact-form { display: grid; gap: 1.25rem; }
+.field-row { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+}
+.field { display: grid; gap: 0.4rem; align-content: start; }
+.field label { font-size: 0.9rem; font-weight: 600; color: var(--foreground); }
+.req { color: var(--accent); }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--foreground);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  padding: 0.75rem 0.9rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  padding-right: 2.5rem;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field ::placeholder { color: var(--muted-foreground); opacity: .7; }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 25%, transparent);
+}
+.field [aria-invalid="true"] { border-color: var(--destructive); }
+.error { min-height: 0; font-size: 0.85rem; color: var(--destructive); }
+.error:empty { display: none; }
+
+.checkbox {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-weight: 400 !important;
+  color: var(--muted-foreground) !important;
+  cursor: pointer;
+}
+.checkbox input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+/* honeypot: hidden from people, visible to bots */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.submit-btn:hover { opacity: .9; }
+.submit-btn:disabled { opacity: .6; cursor: progress; }
+.spinner {
+  display: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: contact-spin .7s linear infinite;
+}
+.is-sending .spinner { display: inline-block; }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+
+.form-status {
+  padding: 1rem 1.25rem;
+  border-radius: calc(var(--radius) + 2px);
+  font-size: 0.95rem;
+}
+.form-status.success {
+  background: color-mix(in oklch, oklch(65% .15 150) 15%, var(--card));
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklch, oklch(65% .15 150) 40%, transparent);
+}
+.form-status.fail {
+  background: color-mix(in oklch, var(--destructive) 10%, var(--card));
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklch, var(--destructive) 40%, transparent);
+}
+
+/* --- contact info list --- */
+.info-list { display: grid; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.info-list li { display: flex; gap: 0.9rem; align-items: flex-start; }
+.info-list svg { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; color: var(--accent); flex-shrink: 0; }
+.info-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); }
+.info-list a, .info-list p:not(.info-label) { color: var(--foreground); font-weight: 500; }
+.info-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
