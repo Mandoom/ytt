@@ -1,7 +1,7 @@
 // Contáctanos form: validates in Spanish and POSTs the submission as JSON to a webhook.
 
-// TODO: paste the webhook URL here (Make, Zapier, n8n, etc.).
-const WEBHOOK_URL = '';
+// Make.com custom webhook that receives contact form submissions.
+const WEBHOOK_URL = 'https://hook.us2.make.com/y70jv5mmdwl9au7woer12j2rfygi7nn6';
 
 const form = document.getElementById('contact-form');
 const statusBox = form.querySelector('.form-status');
